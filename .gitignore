@@ -5,5 +5,8 @@ data
 build
 diff_rasterization/diff_rast.egg-info
 diff_rasterization/dist
+simple_waymo_open_dataset_reader.egg-info
+simple_knn/
+submodules/simple-knn/simple_knn.egg-info/*
 tensorboard_3d
 screenshots

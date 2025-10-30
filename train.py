@@ -20,7 +20,7 @@ try:
     TENSORBOARD_FOUND = True
 except ImportError:
     TENSORBOARD_FOUND = False
-
+os.environ['TORCH_CUDA_ARCH_LIST'] = '8.6;8.9'
 def training():
     training_args = cfg.train
     optim_args = cfg.optim

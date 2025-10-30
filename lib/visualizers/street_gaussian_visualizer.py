@@ -162,7 +162,7 @@ class StreetGaussianVisualizer():
                 for i in range(num_frames):
                     frames_concat = []
                     for j in range(len(concat_cameras)):
-                        frames_concat.append(frames_cam_all[j][i])
+                        frames_concat.append(cv2.resize(frames_cam_all[j][i], (frames_cam_all[1][0].shape[1], frames_cam_all[1][0].shape[0])))
                     frames_concat = np.concatenate(frames_concat, axis=1)
                     frames_concat_all.append(frames_concat)
                 

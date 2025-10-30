@@ -1,0 +1,1 @@
+docker run -it --rm --gpus all -v ${HOME}:${HOME} -w $(pwd) -p 8080:8080 colmap/colmap:20251012.3932 bash
