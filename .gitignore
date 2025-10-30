@@ -10,3 +10,5 @@ simple_knn/
 submodules/simple-knn/simple_knn.egg-info/*
 tensorboard_3d
 screenshots
+ckpts
+*pdf
