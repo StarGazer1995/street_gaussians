@@ -8,4 +8,5 @@ export PATH=$PATH:/home/zhao/miniconda3/envs/street_gs/nvvm/bin
 export CUDA_HOME=/home/zhao/miniconda3/envs/street_gs/targets/x86_64-linux
 export CUDA_PATH=$CUDA_HOME
 export CUDA_ROOT=$CUDA_HOME
-python make_ply.py --config configs/example/waymo_train_031.yaml viewer.frame_id 10 mode evaluate
+# python make_ply.py --config configs/example/waymo_train_031.yaml viewer.frame_id 10 mode evaluate
+python make_ply.py --config configs/experiments_nusc/nusc_val_026.yaml viewer.frame_id 10 mode evaluate

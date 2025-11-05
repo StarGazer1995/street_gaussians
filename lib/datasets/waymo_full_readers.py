@@ -64,6 +64,7 @@ def readWaymoFullInfo(path, images='images', split_train=-1, split_test=-1, **kw
     cams_timestamps = output['cams_timestamps']
     tracklet_timestamps = output['tracklet_timestamps']
     obj_bounds = output['obj_bounds']
+    static_obj_ids = output['static_obj_ids']
     train_frames, test_frames = get_val_frames(
         num_frames, 
         test_every=split_test if split_test > 0 else None,
@@ -77,6 +78,7 @@ def readWaymoFullInfo(path, images='images', split_train=-1, split_test=-1, **kw
     scene_metadata['num_images'] = len(exts)
     scene_metadata['num_cams'] = len(cfg.data.cameras)
     scene_metadata['num_frames'] = num_frames
+    scene_metadata['static_obj_ids'] = static_obj_ids
     
     camera_timestamps = dict()
     for cam in cfg.data.get('cameras', [0, 1, 2]):

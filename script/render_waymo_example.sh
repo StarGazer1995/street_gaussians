@@ -1,12 +1,15 @@
 #!/bin/bash
 # scenes=("031" "002")
-export TORCH_CUDA_ARCH_LIST="8.6;8.9"
-# Set CUDA_HOME to the conda environment with proper targets structure
+export TORCH_CUDA_ARCH_LIST="8.6"
+# Set CUDA_HOME to the conda environment directory containing nvcc
 nvcc_path=$(dirname $(dirname $(which nvcc)))
-export PATH=$PATH:/home/zhao/miniconda3/envs/street_gs/nvvm/bin
-export CUDA_HOME=/home/zhao/miniconda3/envs/street_gs/targets/x86_64-linux
+export CUDA_HOME=$nvcc_path
 export CUDA_PATH=$CUDA_HOME
 export CUDA_ROOT=$CUDA_HOME
+# Add CUDA include path for headers
+export CPATH=$CUDA_HOME/targets/x86_64-linux/include:$CPATH
+export LIBRARY_PATH=$CUDA_HOME/targets/x86_64-linux/lib:$LIBRARY_PATH
+export LD_LIBRARY_PATH=$CUDA_HOME/targets/x86_64-linux/lib:$LD_LIBRARY_PATH
 scenes=("002")
 
 echo "CUDA_HOME set to: $CUDA_HOME"

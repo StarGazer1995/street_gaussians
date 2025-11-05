@@ -28,7 +28,6 @@ def render_sets():
             visualizer = Visualizer(save_dir)
             cameras = scene.getTrainCameras()
             for idx, camera in enumerate(tqdm(cameras, desc="Rendering Training View")):
-                
                 torch.cuda.synchronize()
                 start_time = time.time()
                 result = renderer.render(camera, gaussians)
@@ -62,6 +61,7 @@ def render_sets():
 def render_trajectory():
     cfg.render.save_image = False
     cfg.render.save_video = True
+    import numpy as np
     
     with torch.no_grad():
         dataset = Dataset()        
@@ -79,6 +79,9 @@ def render_trajectory():
         cameras = list(sorted(cameras, key=lambda x: x.id))
 
         for idx, camera in enumerate(tqdm(cameras, desc="Rendering Trajectory")):
+            # c2w = camera.get_extrinsic()
+            # c2w[:3, 3] += np.array([0.0, 3.5, 0.0])
+            # camera.set_extrinsic(c2w)
             result = renderer.render_all(camera, gaussians)  
             visualizer.visualize(result, camera)
 

@@ -163,6 +163,7 @@ class StreetGaussianModel(nn.Module):
         obj_info = self.metadata['obj_meta']
         tracklet_timestamps = self.metadata['tracklet_timestamps']
         camera_timestamps = self.metadata['camera_timestamps']
+        self.static_obj_ids = self.metadata.get('static_obj_ids')
         
         self.model_name_id = bidict()
         self.obj_list = []
@@ -183,8 +184,11 @@ class StreetGaussianModel(nn.Module):
             self.models_num += 1
         
         # Build object model
+        print('static_obj_ids', self.static_obj_ids)
         if self.include_obj:
             for track_id, obj_meta in self.obj_info.items():
+                if track_id in self.static_obj_ids:
+                    continue
                 model_name = f'obj_{track_id:03d}'
                 setattr(self, model_name, GaussianModelActor(model_name=model_name, obj_meta=obj_meta))
                 self.model_name_id[model_name] = self.models_num

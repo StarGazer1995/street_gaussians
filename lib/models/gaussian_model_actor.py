@@ -84,7 +84,7 @@ class GaussianModelActor(GaussianModel):
         if os.path.exists(pointcloud_path):
             pcd = fetchPly(pointcloud_path)
             pointcloud_xyz = np.asarray(pcd.points)
-            if pointcloud_xyz.shape[0] < 2000:
+            if pointcloud_xyz.shape[0] < 100:
                 self.random_initialization = True
             else:
                 self.random_initialization = False
